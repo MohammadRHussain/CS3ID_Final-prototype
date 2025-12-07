@@ -1,0 +1,391 @@
+@import url('https://fonts.googleapis.com/css2?family=Montserrat:wght@700&family=Open+Sans&display=swap');
+
+body {
+  margin: 0;
+  background-color: #f3e2c7;
+  font-family: 'Open Sans', sans-serif;
+  color: #3c2a1e;
+  display: flex;
+  flex-direction: column;
+  height: 100vh;
+  overflow: hidden;
+}
+
+/* ----- Header with user icon ----- */
+
+header {
+  background-color: #b88a44;
+  color: #f3e2c7;
+  padding: 0.8rem 1rem;
+  font-family: 'Montserrat', sans-serif;
+  letter-spacing: 1px;
+  box-shadow: 0 3px 8px rgba(0, 0, 0, 0.2);
+}
+
+.header-inner {
+  max-width: 1200px;
+  margin: 0 auto;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.app-title {
+  margin: 0;
+  font-size: 1.3rem;
+}
+
+.user-icon {
+  font-size: 0.95rem;
+  background-color: rgba(0, 0, 0, 0.15);
+  padding: 0.25rem 0.75rem;
+  border-radius: 999px;
+  cursor: pointer;
+}
+
+/* ----- Main content ----- */
+
+main {
+  flex: 1;
+  padding: 2rem;
+  overflow-y: auto;
+  background-image: url('https://upload.wikimedia.org/wikipedia/commons/f/f7/Papyrus_background_texture.jpg');
+  background-size: cover;
+  background-blend-mode: lighten;
+  background-color: rgba(243, 226, 199, 0.9);
+  transition: opacity 0.6s ease, transform 0.6s ease;
+  opacity: 0;
+  transform: translateY(15px);
+}
+
+main.show {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* Container to position back button */
+
+.page-wrapper {
+  position: relative;
+  padding-top: 20px;
+}
+
+/* Breadcrumb (not currently used) */
+
+.breadcrumb {
+  font-size: 0.9rem;
+  opacity: 0.8;
+  margin: 0 0 0.5rem 0;
+}
+
+/* Bottom navigation bar */
+
+.bottom-nav {
+  background-color: #2b8c87;
+  display: flex;
+  justify-content: space-around;
+  padding: 1rem 0;
+  box-shadow: 0 -3px 8px rgba(0, 0, 0, 0.2);
+}
+
+.bottom-nav button {
+  background: none;
+  border: none;
+  color: #f3e2c7;
+  font-size: 1.1rem;
+  font-weight: bold;
+  cursor: pointer;
+  font-family: 'Montserrat', sans-serif;
+  position: relative;
+  transition: color 0.3s ease, transform 0.2s ease;
+}
+
+.bottom-nav button::after {
+  content: "";
+  position: absolute;
+  left: 50%;
+  bottom: -5px;
+  width: 0;
+  height: 3px;
+  background: #b88a44;
+  transition: all 0.3s ease;
+  transform: translateX(-50%);
+}
+
+.bottom-nav button:hover {
+  color: #b88a44;
+  transform: scale(1.1);
+}
+
+.bottom-nav button:hover::after {
+  width: 50%;
+}
+
+/* Generic buttons */
+
+button {
+  background-color: #b88a44;
+  color: #f3e2c7;
+  padding: 10px 20px;
+  border: none;
+  border-radius: 6px;
+  font-family: 'Montserrat', sans-serif;
+  font-weight: bold;
+  cursor: pointer;
+  margin: 0.5rem 0;
+  transition: background-color 0.3s ease, transform 0.2s ease;
+  min-width: 44px;
+  min-height: 44px; /* touch-friendly size */
+}
+
+button:hover {
+  background-color: #2b8c87;
+  transform: scale(1.05);
+}
+
+/* Top-left back button */
+
+.back-btn {
+  position: absolute;
+  top: -5px;
+  left: 15px;
+  background-color: #b88a44;
+  color: #f3e2c7;
+  padding: 10px 16px;
+  border: none;
+  border-radius: 6px;
+  font-family: 'Montserrat', sans-serif;
+  font-weight: bold;
+  cursor: pointer;
+  z-index: 50;
+  box-shadow: 0 2px 6px rgba(0,0,0,0.15);
+}
+
+/* Images */
+
+img {
+  transition: transform 0.4s ease;
+  max-width: 100%;
+  height: auto;
+}
+
+img:hover {
+  transform: scale(1.05);
+}
+
+h2 {
+  font-family: 'Montserrat', sans-serif;
+  color: #2b8c87;
+  text-shadow: 1px 1px #b88a44;
+}
+
+/* --- Interactive Museum Map Styling --- */
+
+.map-container {
+  max-width: 1000px;   /* increase from 700px */
+  width: 90%;          /* ensure responsive scaling */
+  margin: 0 auto;
+}
+.map-container img {
+  width: 100%;
+  height: auto;
+}
+
+
+.map-container img {
+  width: 100%;
+  height: auto;
+  display: block;
+  border-radius: 10px;
+}
+
+.hotspot {
+  position: absolute;
+  background-color: rgba(43, 140, 135, 0.5);
+  border: 2px solid #b88a44;
+  border-radius: 10px;
+  cursor: pointer;
+  transition: transform 0.3s, background-color 0.3s;
+  min-width: 44px;
+  min-height: 44px; /* touch-friendly size */
+}
+
+.hotspot:hover {
+  transform: scale(1.05);
+  background-color: rgba(184, 138, 68, 0.5);
+}
+
+/* Tooltip for map (now always visible – no hover dependency) */
+
+.tooltip {
+  position: absolute;
+  background-color: rgba(60, 42, 30, 0.9);
+  color: #f3e2c7;
+  padding: 8px 12px;
+  border-radius: 6px;
+  font-size: 0.9rem;
+  line-height: 1.2;
+  font-family: 'Open Sans', sans-serif;
+  pointer-events: none;
+  max-width: 260px;
+  white-space: normal;
+
+  /* key bits to keep it visible */
+  left: 50%;
+  top: 0;
+  transform: translate(-50%, -110%);
+  z-index: 20;
+}
+
+
+/* Artefact grid */
+
+.artefact-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 1rem;
+  margin-top: 1rem;
+}
+
+.artefact-card {
+  background: rgba(255, 255, 255, 0.7);
+  border-radius: 10px;
+  padding: 0.75rem;
+  box-shadow: 0 2px 6px rgba(0,0,0,0.1);
+  cursor: pointer;
+}
+
+/* Daily life layout */
+
+.daily-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 1rem;
+  margin-top: 1rem;
+}
+
+.daily-card {
+  background: rgba(255, 255, 255, 0.7);
+  border-radius: 10px;
+  padding: 0.75rem;
+  box-shadow: 0 2px 6px rgba(0,0,0,0.1);
+}
+
+/* Timeline points */
+
+.timeline-point {
+  padding: 0.6rem 1.1rem;
+  border-radius: 999px;
+  border: 2px solid #b88a44;
+  font-weight: bold;
+}
+
+/* Staff grid */
+
+.staff-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 1rem;
+  margin-top: 1rem;
+}
+
+.staff-card {
+  background: rgba(255, 255, 255, 0.7);
+  border-radius: 10px;
+  padding: 0.75rem;
+  box-shadow: 0 2px 6px rgba(0,0,0,0.1);
+}
+
+/* Loader */
+
+#loader {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background-color: rgba(243, 226, 199, 0.95);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  font-family: 'Montserrat', sans-serif;
+  color: #3c2a1e;
+  font-size: 1.4rem;
+  letter-spacing: 1px;
+  z-index: 999;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.4s ease;
+}
+
+#loader.show {
+  opacity: 1;
+  pointer-events: all;
+}
+
+.loader-icon {
+  width: 50px;
+  height: 50px;
+  border: 6px solid #b88a44;
+  border-top: 6px solid #2b8c87;
+  border-radius: 50%;
+  animation: spin 1s linear infinite;
+  margin-bottom: 1rem;
+}
+
+@keyframes spin {
+  from { transform: rotate(0deg); }
+  to   { transform: rotate(360deg); }
+}
+
+.artefact-card img {
+  width: 100%;
+  height: 260px;           /* Make all images same height */
+  object-fit: contain;     /* Shows full artefact without cropping */
+  background-color: #f8f1e4;
+  margin-bottom: 10px;
+  border-radius: 8px;
+}
+
+/* ---------- PROFILE PAGE ---------- */
+
+.profile-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 1rem;
+  margin-top: 1rem;
+}
+
+.profile-card {
+  background: rgba(255,255,255,0.75);
+  padding: 1rem;
+  border-radius: 10px;
+  cursor: pointer;
+  text-align: center;
+  box-shadow: 0 2px 6px rgba(0,0,0,0.15);
+  transition: transform 0.2s ease, background-color 0.2s ease;
+}
+
+.profile-card:hover {
+  background: rgba(255,255,255,0.95);
+  transform: scale(1.05);
+}
+.daily-food-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin-top: 0.5rem;
+}
+.bottom-nav button.active {
+  color: #b88a44;
+}
+.bottom-nav button.active::after {
+  width: 50%;
+}
+.bottom-nav button.active {
+  color: #ffffff;
+  background-color: #b88a44;
+  border-radius: 8px;
+  padding: 8px 14px;
+}

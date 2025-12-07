@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>The Aston Museum of Ancient Egypt</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header>
+    <div class="header-inner">
+      <h1 class="app-title">The Aston Museum of Ancient Egypt</h1>
+      <!-- User icon now opens the Profiles page -->
+      <div class="user-icon" onclick="loadPage('profiles')" aria-label="Current visitor profile">
+        👤 Visitor
+      </div>
+    </div>
+  </header>
+
+  <main id="content">
+    <!-- Dynamic content loads here -->
+  </main>
+
+  <nav class="bottom-nav">
+    <button onclick="loadPage('home')">Home</button>
+    <button onclick="loadPage('map')">Map</button>
+    <button onclick="loadPage('timeline')">Timeline</button>
+    <button onclick="loadPage('dailyLife')">Daily Life</button>
+    <button onclick="loadPage('support')">Support</button>
+  </nav>
+
+  <script src="script.js"></script>
+
+  <div id="loader">
+    <div class="loader-icon"></div>
+    <p>🏺 Exploring the Sands...</p>
+  </div>
+</body>
+</html>
